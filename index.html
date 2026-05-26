@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Max · 个人主页</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fafafa;
+    --text: #1a1a1a;
+    --text-secondary: #666;
+    --accent: #2b2b2b;
+    --card-bg: #fff;
+    --border: #e5e5e5;
+    --tag-bg: #f0f0f0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f0f0f;
+      --text: #ededed;
+      --text-secondary: #999;
+      --accent: #e0e0e0;
+      --card-bg: #1a1a1a;
+      --border: #2a2a2a;
+      --tag-bg: #222;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 680px;
+    padding: 0 24px;
+    margin: 0 auto;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    padding: 120px 0 80px;
+    text-align: center;
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0 auto 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: #fff;
+    font-weight: 600;
+    user-select: none;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.25);
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .hero .role {
+    font-size: 18px;
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin-bottom: 24px;
+  }
+
+  .hero .tagline {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 480px;
+    margin: 0 auto;
+    font-style: italic;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 2px;
+    margin: 0 auto 64px;
+  }
+
+  /* ── Sections ── */
+  section {
+    margin-bottom: 64px;
+  }
+
+  section h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .about p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+  }
+
+  .about p + p { margin-top: 16px; }
+
+  /* ── Highlights ── */
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+
+  .highlight-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .highlight-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+
+  .highlight-card .icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  .highlight-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .highlight-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  /* ── Skills ── */
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    padding: 6px 14px;
+    background: var(--tag-bg);
+    border-radius: 20px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  /* ── Footer / Social ── */
+  .footer {
+    padding: 48px 0 64px;
+    text-align: center;
+  }
+
+  .social-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    font-size: 14px;
+    color: var(--text);
+    text-decoration: none;
+    transition: all 0.2s;
+    background: var(--card-bg);
+  }
+
+  .social-link:hover {
+    border-color: #667eea;
+    color: #667eea;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+  }
+
+  .social-link span { font-size: 18px; }
+
+  .footer-note {
+    font-size: 13px;
+    color: var(--text-secondary);
+    opacity: 0.6;
+  }
+
+  /* ── Fade-in animation ── */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero, section, .footer {
+    animation: fadeIn 0.7s ease-out both;
+  }
+  section:nth-child(2) { animation-delay: 0.1s; }
+  section:nth-child(3) { animation-delay: 0.2s; }
+  .footer             { animation-delay: 0.3s; }
+
+  /* ── Responsive ── */
+  @media (max-width: 480px) {
+    .hero { padding: 80px 0 48px; }
+    .avatar { width: 72px; height: 72px; font-size: 30px; }
+    .highlights { grid-template-columns: 1fr; }
+    .social-links { flex-direction: column; align-items: center; }
+    .social-link { width: 100%; max-width: 240px; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="hero container">
+    <div class="avatar">M</div>
+    <h1>Max</h1>
+    <p class="role">Full-Stack Developer</p>
+    <p class="tagline">"Write code that reads like poetry."</p>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- About -->
+  <section class="about container">
+    <h2>About</h2>
+    <p>
+      Hey there! 我是一名热爱技术的全栈开发者，专注于构建简洁而强大的 Web 应用。
+      我相信好的代码不仅应该能运行，更应该易于理解和维护。
+    </p>
+    <p>
+      工作之余，我喜欢探索新的技术趋势，写技术博客，以及参与开源项目。
+      目前主要使用 React、TypeScript 和 Node.js 构建产品，
+      同时对系统设计和开发者工具体系有浓厚的兴趣。
+      始终对世界保持好奇，用代码创造价值。
+    </p>
+  </section>
+
+  <!-- Highlights -->
+  <section class="container">
+    <h2>What I Do</h2>
+    <div class="highlights">
+      <div class="highlight-card">
+        <div class="icon">🖥</div>
+        <h3>前端开发</h3>
+        <p>React · TypeScript · Next.js</p>
+      </div>
+      <div class="highlight-card">
+        <div class="icon">⚙️</div>
+        <h3>后端开发</h3>
+        <p>Node.js · Python · PostgreSQL</p>
+      </div>
+      <div class="highlight-card">
+        <div class="icon">📐</div>
+        <h3>系统设计</h3>
+        <p>架构设计 · API 设计 · 性能优化</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="container">
+    <h2>Skills & Tools</h2>
+    <div class="tags">
+      <span class="tag">JavaScript</span>
+      <span class="tag">TypeScript</span>
+      <span class="tag">React</span>
+      <span class="tag">Next.js</span>
+      <span class="tag">Node.js</span>
+      <span class="tag">Python</span>
+      <span class="tag">PostgreSQL</span>
+      <span class="tag">Docker</span>
+      <span class="tag">Git</span>
+      <span class="tag">GraphQL</span>
+      <span class="tag">Tailwind CSS</span>
+      <span class="tag">Figma</span>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer container">
+    <div class="social-links">
+      <a href="https://github.com" class="social-link" target="_blank" rel="noopener">
+        <span>🔗</span> GitHub
+      </a>
+      <a href="https://twitter.com" class="social-link" target="_blank" rel="noopener">
+        <span>🔗</span> Twitter
+      </a>
+      <a href="https://linkedin.com" class="social-link" target="_blank" rel="noopener">
+        <span>🔗</span> LinkedIn
+      </a>
+      <a href="mailto:hello@example.com" class="social-link">
+        <span>✉️</span> Email
+      </a>
+    </div>
+    <p class="footer-note">&copy; 2026 Max. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
